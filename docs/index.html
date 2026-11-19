@@ -2,206 +2,80 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ADC-COMS 安德鲁牙科连锁诊疗运营管理系统 · 交付入口</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统分析与设计 · 交付</title>
 <style>
   :root{
-    --ink:#16212b; --ink-2:#41525f; --ink-3:#6c7f8d;
-    --line:#dfe6ec; --bg:#f6f8fa; --card:#ffffff;
-    --brand:#0f6d8c; --brand-soft:#e8f3f7;
+    --ink:#1c1c1e; --sub:#6b6b70; --line:#e3e3e6; --bg:#fafafa; --card:#fff;
   }
   *{box-sizing:border-box}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    margin:0; padding:48px 24px 64px;
+    background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1080px; margin:0 auto; padding:56px 28px 72px}
-  header{border-bottom:1px solid var(--line); padding-bottom:28px; margin-bottom:36px}
-  .kicker{
-    font-size:12px; letter-spacing:.18em; text-transform:uppercase;
-    color:var(--brand); font-weight:600; margin-bottom:14px;
-  }
-  h1{font-size:31px; line-height:1.35; margin:0 0 10px; font-weight:700; letter-spacing:-.3px}
-  .en{color:var(--ink-3); font-size:13px; letter-spacing:.06em; margin-bottom:16px}
-  .lede{color:var(--ink-2); max-width:70ch; margin:0}
-  h2{
-    font-size:15px; font-weight:700; margin:44px 0 16px;
-    padding-left:11px; border-left:3px solid var(--brand);
-  }
-  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
-  .card{
+  .wrap{max-width:680px; margin:0 auto}
+  h1{font-size:22px; font-weight:600; margin:0 0 6px; letter-spacing:.2px}
+  .sub{color:var(--sub); font-size:14px; margin:0 0 34px}
+  ol{list-style:none; margin:0; padding:0; counter-reset:s}
+  li{
     background:var(--card); border:1px solid var(--line); border-radius:10px;
-    padding:22px 22px 20px; display:flex; flex-direction:column;
+    padding:18px 20px; margin-bottom:14px;
+    counter-increment:s;
   }
-  .card .no{
-    font-size:11px; font-weight:700; letter-spacing:.14em; color:var(--brand);
-    margin-bottom:10px;
+  li::before{
+    content:counter(s); float:left;
+    width:24px; height:24px; margin:3px 12px 0 0;
+    border-radius:50%; background:var(--ink); color:#fff;
+    font-size:13px; line-height:24px; text-align:center;
+    font-variant-numeric:tabular-nums;
   }
-  .card h3{font-size:17px; margin:0 0 8px; font-weight:700}
-  .card p{color:var(--ink-2); font-size:13.5px; margin:0 0 16px; flex:1}
-  .card .meta{font-size:12.5px; color:var(--ink-3); margin-top:12px}
-  a.primary{
-    display:inline-block; background:var(--brand); color:#fff; text-decoration:none;
-    padding:9px 18px; border-radius:6px; font-size:13.5px; font-weight:600;
-    align-self:flex-start;
+  .name{font-size:16px; font-weight:600; margin:0 0 4px}
+  .desc{color:var(--sub); font-size:13.5px; margin:0 0 12px}
+  .desc code{
+    font:12.5px/1.5 ui-monospace,Consolas,monospace;
+    background:#f1f1f3; border-radius:4px; padding:2px 5px;
+    word-break:break-all;
   }
-  a.primary:hover{background:#0b5a74}
-  .pending{
-    display:inline-block; background:#f1f4f6; color:var(--ink-3);
-    padding:9px 18px; border-radius:6px; font-size:13.5px; align-self:flex-start;
+  a.btn{
+    display:inline-block; padding:7px 16px; border-radius:7px;
+    background:var(--ink); color:#fff; text-decoration:none; font-size:14px;
   }
-  .panel{
-    background:var(--card); border:1px solid var(--line); border-radius:10px;
-    padding:26px 28px;
-  }
-  .panel + .panel{margin-top:18px}
-  .url{
-    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-    background:var(--brand-soft); border-radius:8px; padding:13px 16px; margin-bottom:18px;
-  }
-  .url code{font-size:13px; color:#0a4d63; word-break:break-all; font-family:ui-monospace,Consolas,monospace}
-  .url a{color:var(--brand); font-weight:600; text-decoration:none; font-size:13px; white-space:nowrap}
-  table{width:100%; border-collapse:collapse; font-size:13.5px}
-  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid #eef2f5}
-  th{font-size:12px; color:var(--ink-3); font-weight:600; letter-spacing:.04em}
-  tbody tr:last-child td{border-bottom:none}
-  .mono{font-family:ui-monospace,Consolas,monospace; color:#0a4d63; font-weight:600}
-  .note{
-    background:#fffbf0; border:1px solid #f0e2bf; border-radius:8px;
-    padding:15px 18px; font-size:13.5px; color:#6b5320; margin-top:16px;
-  }
-  .note b{color:#5a4415}
-  .note ol{margin:8px 0 0; padding-left:20px}
-  .note li{margin:4px 0}
-  .two{display:grid; grid-template-columns:1fr 300px; gap:28px; align-items:start}
-  .qr{width:100%; max-width:280px; border:1px solid var(--line); border-radius:8px; display:block}
-  .pending-qr{
-    max-width:280px; aspect-ratio:1; display:flex; align-items:center; justify-content:center;
-    background:#f1f4f6; color:var(--ink-3); border-radius:8px; font-size:13px;
-  }
-  .shots{column-count:2; column-gap:14px; margin-top:6px}
-  .shots figure{margin:0 0 14px; break-inside:avoid; page-break-inside:avoid}
-  .shots img{width:100%; border:1px solid var(--line); border-radius:8px; display:block}
-  .shots figcaption{font-size:12px; color:var(--ink-3); margin-top:7px}
-  footer{
-    margin-top:56px; padding-top:22px; border-top:1px solid var(--line);
-    font-size:12.5px; color:var(--ink-3); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
-  }
-  @media (max-width:860px){
-    .grid{grid-template-columns:1fr}
-    .two{grid-template-columns:1fr}
-    .shots{column-count:1}
-    h1{font-size:25px}
-  }
+  a.btn:hover{opacity:.85}
+  .qr{display:block; width:190px; height:190px; margin-top:2px;
+      border:1px solid var(--line); border-radius:8px; background:#fff}
+  .tip{color:var(--sub); font-size:12.5px; margin:10px 0 0}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header>
-    <div class="kicker">System Analysis &amp; Design · 交付入口</div>
-    <h1>ADC-COMS 安德鲁牙科连锁诊疗运营管理系统</h1>
-    <div class="en">ANDREW'S DENTAL CLINICS · CLINIC OPERATION &amp; MANAGEMENT SYSTEM</div>
-    <p class="lede">本页汇总三项交付物的访问入口：系统分析与设计报告、微信小程序、可运行网页系统。三项均可由他人独立查看与试用，无需安装环境。</p>
-  </header>
+  <h1>系统分析与设计 · 交付</h1>
+  <p class="sub">ADC-COMS 安德鲁牙科连锁诊疗运营管理系统</p>
 
-  <div class="grid">
-    <div class="card">
-      <div class="no">01 · 文档</div>
-      <h3>系统分析与设计报告</h3>
-      <p>业务建模、需求、分析到设计的完整推演，含用例规约、领域模型、序列图与界面设计。</p>
-            <a class="primary" href="report/report.pdf" target="_blank" rel="noopener">在线阅读 PDF</a>
-      <div class="meta">浏览器内直接阅读，无需下载 Word</div>
-    </div>
+  <ol>
 
-    <div class="card">
-      <div class="no">02 · 移动端</div>
-      <h3>微信小程序</h3>
-      <p>患者端 13 页、员工端 12 页。患者可预约与查账，员工可接诊与登记病历。</p>
-      <a class="primary" href="#miniprogram">查看二维码与试用说明</a>
-      <div class="meta">体验版，需先加入体验成员</div>
-    </div>
+    <li>
+      <p class="name">系统分析与设计报告</p>
+      <p class="desc">PDF，浏览器内直接翻阅，也可下载。</p>
+      <a class="btn" href="report/report.pdf" target="_blank" rel="noopener">打开报告</a>
+    </li>
 
-    <div class="card">
-      <div class="no">03 · 网页端</div>
-      <h3>可运行网页系统</h3>
-      <p>Flask + SQLite 实现的完整业务系统，七类角色、权限矩阵、电子病历与收费结算均可实操。</p>
-      <a class="primary" href="https://adc-coms-web-339722-11-1515698756.sh.run.tcloudbase.com/" target="_blank" rel="noopener">打开系统</a>
-      <div class="meta">演示账号已内置，口令统一</div>
-    </div>
-  </div>
+    <li>
+      <p class="name">微信小程序</p>
+      <p class="desc">微信扫码进入体验版。</p>
+      <img class="qr" src="mp/qrcode.png" alt="小程序体验版二维码">
+      <p class="tip">体验版仅对已加入「体验成员」的微信号开放，非成员扫码会提示无权限。</p>
+    </li>
 
-  <h2>网页系统</h2>
-  <div class="panel">
-    <div class="url">
-      <code>https://adc-coms-web-339722-11-1515698756.sh.run.tcloudbase.com/</code>
-      <a href="https://adc-coms-web-339722-11-1515698756.sh.run.tcloudbase.com/" target="_blank" rel="noopener">访问 →</a>
-    </div>
-    <p style="margin:0 0 14px;color:var(--ink-2);font-size:13.5px">
-      打开后进入登录页，选择任一演示账号即可。所有账号口令统一为
-      <code class="mono">adc123456</code>。不同角色能看到的菜单与可执行的操作不同，权限差异即为设计的一部分。
-    </p>
-    <table>
-      <thead><tr><th style="width:130px">工号</th><th style="width:150px">角色</th><th>可见范围</th></tr></thead>
-      <tbody>
-        <tr><td class="mono">CEO-0001</td><td>决策主体</td><td>看板、绩效、目录与权限的最终裁定</td></tr>
-        <tr><td class="mono">HQ-0001</td><td>总部运营管理员</td><td>连锁口径下的预约、召回与库存汇总</td></tr>
-        <tr><td class="mono">SYS-0001</td><td>系统管理员</td><td>账号、角色与权限矩阵维护</td></tr>
-        <tr><td class="mono">MGR-0001</td><td>院区主管</td><td>本院区排程、人员与经营查看</td></tr>
-        <tr><td class="mono">DEN-0001</td><td>牙医</td><td>接诊、电子病历与治疗计划</td></tr>
-        <tr><td class="mono">AST-0001</td><td>医生助理</td><td>病历登记与回访待办</td></tr>
-        <tr><td class="mono">REC-0001</td><td>前台</td><td>预约、建档与收费结算</td></tr>
-      </tbody>
-    </table>
-    <div class="note">
-      <b>试用建议</b>：先用 <span class="mono">REC-0001</span> 走一遍「建档 → 预约 → 开单」，再用 <span class="mono">DEN-0001</span> 接诊并提交病历，最后用 <span class="mono">CEO-0001</span> 查看指标看板。换角色时退出后重新登录即可。
-    </div>
-  </div>
+    <li>
+      <p class="name">网页系统</p>
+      <p class="desc"><code>adc-coms-web-339722-11-1515698756.sh.run.tcloudbase.com</code></p>
+      <a class="btn" href="https://adc-coms-web-339722-11-1515698756.sh.run.tcloudbase.com/" target="_blank" rel="noopener">访问网页系统</a>
+    </li>
 
-  <div class="shots">
-    <figure><img src="assets/web-dashboard.jpg" alt="决策主体运营指标看板"><figcaption>决策主体 · 运营指标看板</figcaption></figure>
-    <figure><img src="assets/web-patient.jpg" alt="患者档案与电子病历"><figcaption>患者档案与电子病历</figcaption></figure>
-    <figure><img src="assets/web-roles.jpg" alt="角色与权限矩阵"><figcaption>角色与权限矩阵</figcaption></figure>
-    <figure><img src="assets/web-denied.jpg" alt="只读档与无权限反馈"><figcaption>只读档与无权限反馈</figcaption></figure>
-  </div>
-
-  <h2 id="miniprogram">微信小程序</h2>
-  <div class="panel">
-    <div class="two">
-      <div>
-        <p style="margin-top:0;color:var(--ink-2);font-size:13.5px">
-          小程序尚未提交正式审核，当前为<b>体验版</b>。微信的规则是：体验版只对已加入「体验成员」的微信号开放，
-          其他人扫码会提示无权限或版本不存在。因此试用前需要你把对方的微信号加入体验成员名单。
-        </p>
-        <div class="note">
-          <b>如何让评审人扫得开</b>
-          <ol>
-            <li>打开微信公众平台 <span class="mono">mp.weixin.qq.com</span>，用小程序的账号登录。</li>
-            <li>左侧「管理」→「成员管理」→「体验成员」，把对方的微信号添加进去。</li>
-            <li>对方微信收到邀请后点击确认，再用微信扫码即可进入。</li>
-            <li>二维码有效期有限，过期后需在「版本管理」中重新生成并替换本页图片。</li>
-          </ol>
-        </div>
-      </div>
-      <div>
-              <img class="qr" src="mp/qrcode.png" alt="小程序体验版二维码">
-        <p style="font-size:12.5px;color:var(--ink-3);margin:10px 0 0">
-          微信扫一扫 · 体验版<br>AppID <span class="mono">wx9cb42f5b11a2807a</span>
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <div class="shots">
-    <figure><img src="assets/mp-patient.jpg" alt="小程序患者端"><figcaption>患者端 · 首页与预约挂号</figcaption></figure>
-    <figure><img src="assets/mp-staff.jpg" alt="小程序员工端"><figcaption>员工端 · 工作台与接诊</figcaption></figure>
-  </div>
-
-  <footer>
-    <span>系统分析与设计 · 课程交付</span>
-    <span>ADC-COMS · Flask + SQLite · 微信小程序</span>
-  </footer>
+  </ol>
 
 </div>
 </body>
