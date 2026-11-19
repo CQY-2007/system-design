@@ -1,0 +1,6 @@
+# 本仓库只发布交付入口站点，其余本地工作文件一律不跟踪
+*
+!.gitignore
+!README.md
+!docs/
+!docs/**
